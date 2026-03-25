@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  springboot:
+    image: maven:3.9-eclipse-temurin-17
+    working_dir: /app
+    volumes:
+      - ./springboot-service:/app
+    command: mvn spring-boot:run
+    ports:
+      - "8080:8080"
+
+  python-ai:
+    image: python:3.10
+    working_dir: /app
+    volumes:
+      - ./python-ai-service:/app
+    command: sh -c "pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
